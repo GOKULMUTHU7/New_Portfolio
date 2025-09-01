@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GokulM - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+/* Background & Base */
+body {
+  background: linear-gradient(to bottom right, #9843ff, #0a91ff, #26dbff, #1dfd9c, #32ff36, #f003f4);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Headings */
+h1 {
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 
+              'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 6rem;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* Social Links */
+.social-links {
+  margin-bottom: 40px;
+}
+
+.social-links a {
+  color: white;
+  font-size: 2rem;
+  margin: 0 15px;
+  transition: transform 0.3s;
+}
+
+.social-links a:hover {
+  transform: scale(1.1);
+}
+
+/* Section Wrappers */
+.projects, .certificates, .skills, .hobbies {
+  margin-top: 50px;
+}
+
+.projects h2,
+.certificates h2,
+.skills h2,
+.hobbies h2 {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 
+               'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Grids */
+.project-grid, .skills-grid, .hobbies-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Card Base Style */
+.project-card, .skill-card {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 
+               'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 10px;
+  min-width: 220px;
+  min-height: 180px;
+  transition: transform 0.3s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.project-card:hover, .skill-card:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Project Images */
+.project-card img {
+  width: 100%;
+  max-width: 280px;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Certificates Carousel */
+.certificate-wrapper {
+  position: relative;
+}
+
+.certificate-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  padding: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #32ff36 transparent;
+}
+
+.certificate-grid::-webkit-scrollbar {
+  height: 10px;
+}
+.certificate-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+.certificate-grid::-webkit-scrollbar-thumb {
+  background: #32ff36;
+  border-radius: 5px;
+}
+
+.certificate-card {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  background: rgb(255, 252, 252);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.certificate-card img {
+  width: 280px;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.certificate-card:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Scroll Buttons */
+.scroll-btn {
+  background: rgba(255,255,255,0.3);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.scroll-btn:hover {
+  background: #32ff36;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.scroll-btn.left { left: 0; }
+.scroll-btn.right { right: 0; }
+
+/* Links */
+a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* About Section */
+.about {
+  margin-top: 50px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.about h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.about p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Education */
+.education h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.education ul {
+  list-style: none;
+  padding: 0;
+}
+
+.education li {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Footer */
+footer {
+  margin-top: 60px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.4);
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px 12px 0 0;
+}
+
+footer p {
+  margin: 10px 0;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.footer-links {
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0 10px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.footer-links a:hover {
+  transform: scale(1.2);
+  color: #e9a2fc;
+}
+
+/* Hobbies Section */
+.hobbies-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.hobbies-grid i {
+  font-size: 3rem;
+  color: white;
+  transition: transform 0.3s, color 0.3s;
+  cursor: pointer;
+}
+
+.hobbies-grid i:hover {
+  transform: scale(1.2);
+  color: #c689ff;
+}
+
+/* Skills */
+.skill-card {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  min-width: 120px;
+  min-height: 40px;
+  transition: transform 0.3s;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.skill-card:hover {
+  transform: scale(1.05);
+  background: rgb(242, 186, 255);
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>GokulM</h1>
+    <p>IT Student | Web Developer | Tech Enthusiast</p>
+    
+    <div class="social-links">
+      <a href="https://github.com/GOKULMUTHU7" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="mailto:gokulgokul0409@gmail.com"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <div class="about">
+      <h2>About Me</h2>
+      <p>Hello! I’m <strong>Gokul M</strong>, an IT student passionate about Web Development and Technology.</p>
+      
+      <div class="education">
+        <h3>Education</h3>
+        <ul>
+          <li><strong>College</strong> [Rathinam technical campus], B.Sc Information Technology (Expected Year: 2026)</li>
+          <li><strong>School "Higher Secondary":</strong> [Bharathi vidyalaya hr sec School],Pass with 91% (Completed Year: 2023)</li>
+          <li><strong>School"SSLC" :</strong> [Model School], Higher Secondary (Completed Year: 2021)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <a href="https://gokulmuthu7.github.io/E-commerce/" target="_blank">
+            <img src="Photos/Screenshot (216).png" alt="E-Commerce Project Screenshot">
+            <h3>E-Commerce</h3>
+          </a>
+        </div>
+        <div class="project-card">
+          <a href="https://gokulmuthu7.github.io/vcbshop/" target="_blank">
+            <img src="Photos/Screenshot (217).png" alt="Three.js Project Screenshot">
+            <h3>Three Js</h3>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificates Carousel -->
+    <div class="certificates">
+      <h2>Certificates</h2>
+      <div class="certificate-wrapper">
+        <button class="scroll-btn left" onclick="scrollCertificates(-1)">&#10094;</button>
+        <div class="certificate-grid" id="certificates">
+          <div class="certificate-card"><img src="Photos/Coursera AQARO8CE8Q63_page-0001.jpg" alt="Certificate 1"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 101726.png" alt="Certificate 2"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-04-01 223359.png" alt="Certificate 3"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot (46).png" alt="Certificate 4"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot (45).png" alt="Certificate 5"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 101635.png" alt="Certificate 6"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-05-02 132637.png" alt="Certificate 7"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 101606.png" alt="Certificate 8"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot (45).png" alt="Certificate 9"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 103344.png" alt="Certificate 10"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 103405.png" alt="Certificate 11"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 103424.png" alt="Certificate 12"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 103449.png" alt="Certificate 13"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 103512.png" alt="Certificate 14"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 103532.png" alt="Certificate 15"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-06-13 105922.png" alt="Certificate 16"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-08-26 111848.png" alt="Certificate 17"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-08-26 111921.png" alt="Certificate 18"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-08-26 112115.png" alt="Certificate 19"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-08-26 112318.png" alt="Certificate 20"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-08-26 112229.png" alt="Certificate 21"></div>
+          <div class="certificate-card"><img src="Photos/Screenshot 2025-08-26 112153.png" alt="Certificate 22"></div>
+        </div>
+        <button class="scroll-btn right" onclick="scrollCertificates(1)">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">Vue.js</div>
+        <div class="skill-card">Three.js</div>
+        <div class="skill-card">Python</div>
+        <div class="skill-card">Java</div>
+        <div class="skill-card">Networking Basics</div>
+        <div class="skill-card">Problem Solving</div>
+        <div class="skill-card">Communication</div>
+      </div>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="hobbies">
+      <h2>Hobbies</h2>
+      <div class="hobbies-grid">
+        <i class="fas fa-book"></i>
+        <i class="fas fa-film"></i>
+        <i class="fas fa-bicycle"></i>
+        <i class="fas fa-gamepad"></i>
+        <i class="fas fa-music"></i>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 Gokul M | All Rights Reserved</p>
+      <div class="footer-links">
+        <a href="https://github.com/GOKULMUTHU7" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:gokulgokul0409@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function scrollCertificates(direction) {
+      const container = document.getElementById("certificates");
+      const scrollAmount = 320; // width of each card + gap
+      container.scrollBy({ left: direction * scrollAmount, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
